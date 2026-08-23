@@ -1,5 +1,5 @@
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
-import appCss from '../globals.css?url'
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router';
+import appCss from '../globals.css?url';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -21,7 +21,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootDocument,
-})
+});
 
 function RootDocument() {
   return (
@@ -34,5 +34,5 @@ function RootDocument() {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

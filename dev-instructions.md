@@ -22,6 +22,7 @@ Current implementation
     SQLite database files are excluded from Git
 
 Areas to implement or review
+
 1. SQLite data layer
 
 Review and extend the existing data layer in lib/tasks.ts.
@@ -82,8 +83,7 @@ The interface should include:
     Completed task state
     Responsive layout for desktop and mobile
 
-The page should remain easy to scan and avoid unnecessary dashboard-style decoration.
-4. Task creation and editing
+The page should remain easy to scan and avoid unnecessary dashboard-style decoration. 4. Task creation and editing
 
 Review components/task-form.tsx.
 
@@ -98,8 +98,7 @@ Support:
     Pending/loading states
     Keyboard-accessible form controls
 
-Do not submit while a CJK input method is composing.
-5. Task item interactions
+Do not submit while a CJK input method is composing. 5. Task item interactions
 
 Review components/task-item.tsx.
 
@@ -128,8 +127,7 @@ Support:
     Counts for open/completed items
     Mobile-friendly behavior
 
-Ensure combined filters behave predictably.
-7. Theme and visual consistency
+Ensure combined filters behave predictably. 7. Theme and visual consistency
 
 Review:
 
@@ -137,8 +135,7 @@ Review:
     app/layout.tsx
     shadcn components
 
-Maintain the GitHub-inspired dark theme. Do not reintroduce green accents or gradients. Use semantic design tokens instead of direct color classes, and keep the interface within a restrained palette of dark neutrals, white/gray text, and GitHub blue.
-8. Accessibility
+Maintain the GitHub-inspired dark theme. Do not reintroduce green accents or gradients. Use semantic design tokens instead of direct color classes, and keep the interface within a restrained palette of dark neutrals, white/gray text, and GitHub blue. 8. Accessibility
 
 Verify:
 
