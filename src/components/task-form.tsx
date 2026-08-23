@@ -1,56 +1,56 @@
-'use client'
+'use client';
 
-import { useRef, useState, type FormEvent } from 'react'
-import { PlusIcon, SaveIcon } from 'lucide-react'
-import { useRouter } from '@tanstack/react-router'
-import { createTaskFn, type MutationResult } from '@/lib/tasks.functions'
-import { Button } from '@/components/ui/button'
-import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
+import { useRef, useState, type FormEvent } from 'react';
+import { PlusIcon, SaveIcon } from 'lucide-react';
+import { useRouter } from '@tanstack/react-router';
+import { createTaskFn, type MutationResult } from '@/lib/tasks.functions';
+import { Button } from '@/components/ui/button';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 export function TaskForm({ categories }: { categories: string[] }) {
-  const router = useRouter()
-  const formRef = useRef<HTMLFormElement>(null)
-  const composing = useRef(false)
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState<string | undefined>()
+  const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const composing = useRef(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | undefined>();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (composing.current || (event.nativeEvent as Event & { isComposing?: boolean }).isComposing) return
-    const form = new FormData(event.currentTarget)
+    event.preventDefault();
+    if (composing.current || (event.nativeEvent as Event & { isComposing?: boolean }).isComposing) return;
+    const form = new FormData(event.currentTarget);
     const data = {
       title: String(form.get('title') ?? ''),
       notes: String(form.get('notes') ?? ''),
       category: String(form.get('category') ?? ''),
       tags: String(form.get('tags') ?? ''),
-    }
-    setPending(true)
-    setError(undefined)
+    };
+    setPending(true);
+    setError(undefined);
     try {
-      const result: MutationResult = await createTaskFn({ data })
+      const result: MutationResult = await createTaskFn({ data });
       if (result.ok) {
-        formRef.current?.reset()
-        router.invalidate()
+        formRef.current?.reset();
+        router.invalidate();
       } else {
-        setError(result.error)
+        setError(result.error);
       }
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError('Something went wrong. Please try again.');
     } finally {
-      setPending(false)
+      setPending(false);
     }
   }
 
   const compositionProps = {
     onCompositionStart: () => {
-      composing.current = true
+      composing.current = true;
     },
     onCompositionEnd: () => {
-      composing.current = false
+      composing.current = false;
     },
-  }
+  };
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className="rounded-2xl border bg-card p-4 shadow-sm md:p-5">
@@ -65,10 +65,14 @@ export function TaskForm({ categories }: { categories: string[] }) {
               <p className="text-sm text-muted-foreground">A task, thought, or reminder.</p>
             </div>
           </div>
-          <kbd className="hidden rounded-md border bg-muted px-2 py-1 font-mono text-xs text-muted-foreground sm:block">NEW</kbd>
+          <kbd className="hidden rounded-md border bg-muted px-2 py-1 font-mono text-xs text-muted-foreground sm:block">
+            NEW
+          </kbd>
         </div>
         <Field>
-          <FieldLabel htmlFor="new-title" className="sr-only">Title</FieldLabel>
+          <FieldLabel htmlFor="new-title" className="sr-only">
+            Title
+          </FieldLabel>
           <Input
             id="new-title"
             name="title"
@@ -80,7 +84,9 @@ export function TaskForm({ categories }: { categories: string[] }) {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="new-notes" className="sr-only">Notes</FieldLabel>
+          <FieldLabel htmlFor="new-notes" className="sr-only">
+            Notes
+          </FieldLabel>
           <Textarea
             id="new-notes"
             name="notes"
@@ -92,12 +98,20 @@ export function TaskForm({ categories }: { categories: string[] }) {
         </Field>
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
           <Field>
-            <FieldLabel htmlFor="new-category" className="sr-only">Category</FieldLabel>
+            <FieldLabel htmlFor="new-category" className="sr-only">
+              Category
+            </FieldLabel>
             <Input id="new-category" name="category" list="category-options" placeholder="Category" maxLength={50} />
-            <datalist id="category-options">{categories.map((category) => <option value={category} key={category} />)}</datalist>
+            <datalist id="category-options">
+              {categories.map((category) => (
+                <option value={category} key={category} />
+              ))}
+            </datalist>
           </Field>
           <Field>
-            <FieldLabel htmlFor="new-tags" className="sr-only">Tags</FieldLabel>
+            <FieldLabel htmlFor="new-tags" className="sr-only">
+              Tags
+            </FieldLabel>
             <Input id="new-tags" name="tags" placeholder="Tags, comma separated" maxLength={300} />
           </Field>
           <Button type="submit" disabled={pending} className="sm:self-end">
@@ -108,5 +122,5 @@ export function TaskForm({ categories }: { categories: string[] }) {
         {error && <FieldError>{error}</FieldError>}
       </FieldGroup>
     </form>
-  )
+  );
 }
