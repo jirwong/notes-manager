@@ -13,6 +13,7 @@
         "argsIgnorePattern": "^_"
       }
     ],
-    "no-underscore-dangle": "off"
+    "no-underscore-dangle": "off",
+    "react/react-in-jsx-scope": "off"
   }
 }
