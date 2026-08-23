@@ -28,13 +28,18 @@ export function TaskForm({ categories }: { categories: string[] }) {
     }
     setPending(true)
     setError(undefined)
-    const result: MutationResult = await createTaskFn({ data })
-    setPending(false)
-    if (result.ok) {
-      formRef.current?.reset()
-      router.invalidate()
-    } else {
-      setError(result.error)
+    try {
+      const result: MutationResult = await createTaskFn({ data })
+      if (result.ok) {
+        formRef.current?.reset()
+        router.invalidate()
+      } else {
+        setError(result.error)
+      }
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setPending(false)
     }
   }
 

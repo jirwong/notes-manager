@@ -16,7 +16,6 @@ const searchSchema = z.object({
   category: z.string().optional().catch(undefined),
   tag: z.string().optional().catch(undefined),
 })
-type Search = z.infer<typeof searchSchema>
 
 export const Route = createFileRoute('/')({
   validateSearch: searchSchema.parse,

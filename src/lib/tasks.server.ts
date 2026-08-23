@@ -164,7 +164,7 @@ export function getTaskOverview(filters: TaskFilters): TaskOverview {
         SELECT tasks.id, tasks.title, tasks.notes, tasks.completed,
           tasks.created_at AS createdAt, tasks.updated_at AS updatedAt,
           categories.name AS category,
-          COALESCE(GROUP_CONCAT(tags.name, '||'), '') AS tagList
+          COALESCE(GROUP_CONCAT(tags.name, '||' ORDER BY tags.name), '') AS tagList
         FROM tasks
         LEFT JOIN categories ON categories.id = tasks.category_id
         LEFT JOIN task_tags ON task_tags.task_id = tasks.id

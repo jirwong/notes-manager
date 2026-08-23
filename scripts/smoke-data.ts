@@ -25,7 +25,7 @@ assert(overview.tasks.length === 2, `expected 2 tasks, got ${overview.tasks.leng
 assert(overview.tasks[0].title === 'Write docs', 'newest task should sort first')
 assert(overview.tasks[0].category === 'Work', 'category should round-trip')
 assert(overview.tasks[0].tags.join(',') === 'Docs', 'tags should round-trip')
-assert(overview.tasks[0].title === 'Write docs', 'title should be trimmed')
+assert(overview.tasks.some((t) => t.title === 'Buy milk'), 'title should be trimmed on write')
 assert(overview.tags.some((tag) => tag.name === 'groceries'), 'duplicate tags are stored once, lowercased')
 assert(overview.counts.all === 2 && overview.counts.open === 2 && overview.counts.completed === 0, 'counts')
 
@@ -50,10 +50,11 @@ toggleTask(docsId)
 overview = getTaskOverview({})
 assert(overview.counts.completed === 0 && overview.counts.open === 2, 'toggle reopens')
 
-updateTask(docsId, { title: 'Write docs v2', notes: 'Updated', category: 'Open Source', tags: ['Docs', 'Updates'] })
+updateTask(docsId, { title: 'Write docs v2', notes: 'Updated', category: 'Open Source', tags: ['Renamed', 'Notes'] })
 overview = getTaskOverview({ q: 'v2' })
 assert(overview.tasks.length === 1, 'update changes title')
-assert(overview.tasks[0].tags.join(',') === 'Docs,Updates', 'updated tags replace old set')
+assert(overview.tasks[0].tags.join(',') === 'Notes,Renamed', 'update replaces the old tag set')
+assert(!overview.tasks[0].tags.includes('Docs'), 'update replaces the old tag set')
 
 deleteTask(docsId)
 overview = getTaskOverview({})

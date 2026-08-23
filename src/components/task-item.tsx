@@ -40,21 +40,26 @@ function EditTask({ task, categories }: { task: Task; categories: string[] }) {
     const form = new FormData(event.currentTarget)
     setPending(true)
     setError(undefined)
-    const result = await updateTaskFn({
-      data: {
-        id: task.id,
-        title: String(form.get('title') ?? ''),
-        notes: String(form.get('notes') ?? ''),
-        category: String(form.get('category') ?? ''),
-        tags: String(form.get('tags') ?? ''),
-      },
-    })
-    setPending(false)
-    if (result.ok) {
-      setOpen(false)
-      router.invalidate()
-    } else {
-      setError(result.error)
+    try {
+      const result = await updateTaskFn({
+        data: {
+          id: task.id,
+          title: String(form.get('title') ?? ''),
+          notes: String(form.get('notes') ?? ''),
+          category: String(form.get('category') ?? ''),
+          tags: String(form.get('tags') ?? ''),
+        },
+      })
+      if (result.ok) {
+        setOpen(false)
+        router.invalidate()
+      } else {
+        setError(result.error)
+      }
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setPending(false)
     }
   }
 
@@ -81,8 +86,8 @@ function EditTask({ task, categories }: { task: Task; categories: string[] }) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field>
                 <FieldLabel htmlFor={`category-${task.id}`}>Category</FieldLabel>
-                <Input id={`category-${task.id}`} name="category" defaultValue={task.category ?? ''} list="edit-category-options" maxLength={50} />
-                <datalist id="edit-category-options">{categories.map((category) => <option value={category} key={category} />)}</datalist>
+                <Input id={`category-${task.id}`} name="category" defaultValue={task.category ?? ''} list={`edit-category-options-${task.id}`} maxLength={50} />
+                <datalist id={`edit-category-options-${task.id}`}>{categories.map((category) => <option value={category} key={category} />)}</datalist>
               </Field>
               <Field>
                 <FieldLabel htmlFor={`tags-${task.id}`}>Tags</FieldLabel>
@@ -108,9 +113,12 @@ export function TaskItem({ task, categories }: { task: Task; categories: string[
   async function handleToggle() {
     if (pending.current) return
     pending.current = true
-    const result = await toggleTaskFn({ data: { id: task.id } })
-    pending.current = false
-    if (result.ok) router.invalidate()
+    try {
+      const result = await toggleTaskFn({ data: { id: task.id } })
+      if (result.ok) router.invalidate()
+    } finally {
+      pending.current = false
+    }
   }
 
   async function handleDelete(event: FormEvent<HTMLFormElement>) {
