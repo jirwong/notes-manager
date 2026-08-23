@@ -42,6 +42,7 @@ function HomePage() {
     tag: search.tag,
   }
   const hasFilters = Boolean(filters.q || filters.status || filters.category || filters.tag)
+  const composing = useRef(false)
 
   if (!result.ok) {
     return (
@@ -68,7 +69,6 @@ function HomePage() {
 
   const overview = result.data
   const categories = overview.categories.map(({ name }) => name)
-  const composing = useRef(false)
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
