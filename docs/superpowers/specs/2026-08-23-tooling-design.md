@@ -9,7 +9,6 @@
 ## Scope
 
 In scope:
-
 - `.editorconfig`
 - `prettier.config.mjs`, `.prettierignore`
 - `.oxlintrc.json` (template config + `react` plugin since this is a React/TSX app)
@@ -27,13 +26,13 @@ In scope:
 
 ### Scripts
 
-| Script         | Command                                                     |
-| -------------- | ----------------------------------------------------------- |
-| `lint`         | `oxlint src scripts plugins server.ts vite.config.ts`       |
-| `lint:fix`     | `oxlint --fix src scripts plugins server.ts vite.config.ts` |
-| `format`       | `prettier --write .`                                        |
-| `format:check` | `prettier --check .`                                        |
-| `check`        | `pnpm typecheck && pnpm lint && pnpm format:check`          |
+| Script | Command |
+| --- | --- |
+| `lint` | `oxlint src scripts plugins server.ts vite.config.ts` |
+| `lint:fix` | `oxlint --fix src scripts plugins server.ts vite.config.ts` |
+| `format` | `prettier --write .` |
+| `format:check` | `prettier --check .` |
+| `check` | `pnpm typecheck && pnpm lint && pnpm format:check` |
 
 ### Prettier config (from template)
 
@@ -69,7 +68,6 @@ Template patterns plus: `.output/`, `.vite/`, `.tanstack/`, `data/`, `src/routeT
 ## Verification
 
 After changes:
-
 1. `pnpm install` (installs new devDeps + installs lefthook hooks)
 2. `pnpm lint` — passes with no errors
 3. `pnpm format:check` — passes

@@ -16,6 +16,9 @@ public/
 .superpowers/
 .snowflake/
 
+# Agent workflow docs (committed, not formatted)
+docs/superpowers/
+
 # Local SQLite data
 data/
 
